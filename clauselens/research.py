@@ -4,12 +4,18 @@ import requests
 from .documents import Clause
 
 def search(clauses, question, limit=6):
-    words=set(re.findall(r"[a-z0-9-]+",question.lower()))-{"the","a","what","is","are","for","of","and","in","to","me","show"}
+    # A named contract is a strict filter, not a weak ranking hint.
+    ids={m.upper() for m in re.findall(r"\bC-[0-9]+\b",question,re.I)}
+    words=set(re.findall(r"[a-z0-9-]+",question.lower()))-{"the","a","what","is","are","for","of","and","in","to","me","show","terms","contract","contracts","please"}
+    words-={i.lower() for i in ids}
     scored=[]
     for c in clauses:
-        hay=set(re.findall(r"[a-z0-9-]+",f"{c.contract_id} {c.kind} {c.quote}".lower()))
+        if ids and c.contract_id not in ids:
+            continue
+        hay=set(re.findall(r"[a-z0-9-]+",f"{c.kind} {c.quote}".lower()))
         overlap=len(words & hay)
-        if overlap: scored.append((overlap,c))
+        if overlap or (ids and not words):
+            scored.append((overlap,c))
     scored.sort(key=lambda x:(-x[0],x[1].contract_id,x[1].page))
     return [c for _,c in scored[:limit]]
 

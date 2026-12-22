@@ -10,8 +10,8 @@ ClauseLens is an interactive open-source portfolio implementation for finance an
 
 - **Contract library:** 500 fictional contracts, including pricing, billing and service commitments with page references.
 - **Reconciliation:** zero-floating-point monetary calculations, effective-date matching, vendor/service/unit/currency constraints, duplicate detection and ambiguity handling.
-- **Research assistant:** offline keyword search; opt-in Gemini or Claude citation selection and clause extraction with verbatim source validation.
-- **Evidence dashboard:** filters, audit line drill-down, CSV exports and lazy Excel evidence generation.
+- **Research assistant:** offline keyword search scoped to explicitly named contract IDs; opt-in Gemini or Claude citation selection and clause extraction with verbatim source validation.
+- **Evidence dashboard:** filters, audit line drill-down, CSV exports and lazy Excel evidence generation with filtered report totals.
 - **Private batch ingestion:** local TXT or text PDF contracts and invoice CSV. Supported normalized clause syntax is described below.
 - **Alteryx integration:** two-input Python tool adapter and CSV exchange.
 - **Engineering:** test suite, non-root Docker container, health check, GitHub Actions and free-tier Render configuration.

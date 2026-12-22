@@ -43,7 +43,9 @@ def test_extraction_quotes_and_invalid_dates():
 
 def test_search_scope_and_no_hallucination():
     _,_,clauses,_=generate(4,20)
-    assert search(clauses,"C-0002 billing")[0].contract_id=="C-0002"
+    assert [(c.contract_id,c.kind) for c in search(clauses,"What are the billing terms for C-0002?")]==[("C-0002","billing")]
+    assert search(clauses,"C-9999 billing")==[]
+    assert len(search(clauses,"C-0002"))==4
     assert search(clauses,"xyznonexistent")==[]
 
 class Response:

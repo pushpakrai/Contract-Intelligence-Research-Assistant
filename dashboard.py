@@ -37,7 +37,7 @@ st.markdown("""<style>
 @media(max-width:650px){.hero{padding:23px}.block-container{padding-top:1rem}.hero h1{letter-spacing:-.8px}}
 </style>""",unsafe_allow_html=True)
 
-@st.cache_data(show_spinner=False,max_entries=3,ttl=3600)
+@st.cache_data(show_spinner=False,max_entries=2,ttl=3600)
 def sample(n):
     docs,terms,clauses,lines=generate(500,n)
     rows,summary=reconcile(terms,lines)
@@ -108,7 +108,8 @@ elif view=="Dispute evidence":
     st.download_button("Export filtered CSV",csv_bytes(selected.to_dict("records")),"clauselens-evidence.csv","text/csv")
     if st.button("Prepare Excel evidence"):
         with st.spinner("Preparing workbook…"):
-            st.session_state["xlsx"]=workbook(selected.to_dict("records"),summary)
+            filtered_summary={"scope":"Filtered exceptions","invoice_benchmark":n,"selected_findings":", ".join(cats),"vendor_filter":vs,"evidence_rows":len(selected),"potential_cents":int(selected.potential_cents.sum())}
+            st.session_state["xlsx"]=workbook(selected.to_dict("records"),filtered_summary)
             st.session_state["xlsx_filter"]=(n,tuple(cats),vs)
     if st.session_state.get("xlsx_filter")== (n,tuple(cats),vs):
         st.download_button("Download Excel evidence",st.session_state["xlsx"],"clauselens-evidence.xlsx","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
